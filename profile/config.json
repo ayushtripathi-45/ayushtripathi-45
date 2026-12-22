@@ -1,0 +1,118 @@
+{
+  "username": "ayushtripathi-45",
+  "name": "Ayush",
+  "role": "Full Stack Developer | Exploring RAG, LLMs & AI/ML",
+  "location": "Auraiya, UP",
+  "avatar": "profile/avatar.jpeg",
+  "avatarCrop": {
+    "x": 0.27,
+    "y": 0.085,
+    "size": 0.56
+  },
+  "about": [
+    {
+      "message": "Building DocuMind — Developing a RAG-based AI document assistant.",
+      "date": "2026-12"
+    },
+    {
+      "message": "DSA — Practicing Data Structures & Algorithms consistently.",
+      "date": "2025-09"
+    },
+    {
+      "message": "Open Source Contributions — Contributing to real-world projects.",
+      "date": "2025-03"
+    },
+    {
+      "message": "Started Coding — Began my development journey in 2024.",
+      "date": "2024-01"
+    }
+  ],
+  "stack": [
+    { "name": "C++", "icon": "cplusplus" },
+    { "name": "Python", "icon": "python" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "HTML5", "icon": "html5" },
+    { "name": "CSS3", "icon": "css3" },
+    { "name": "React.js", "icon": "react" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Express.js", "icon": "express" },
+    { "name": "FastAPI", "icon": "fastapi" },
+    { "name": "MySQL", "icon": "mysql" },
+    { "name": "MongoDB", "icon": "mongodb" },
+    { "name": "Git", "icon": "git" },
+    { "name": "GitHub", "icon": "github" },
+    { "name": "Vite", "icon": "vite" },
+    { "name": "VS Code", "icon": "visualstudiocode" }
+  ],
+  "projects": [
+    {
+      "name": "DocuMind",
+      "url": "https://github.com/ayushtripathi-45/DocuMind",
+      "description": "RAG-based AI document assistant for document summarization and question answering.",
+      "language": "JavaScript",
+      "languageColor": "#F7DF1E",
+      "tags": ["React", "PostgreSQL", "RAG", "LLMs"]
+    },
+    {
+      "name": "SpendWise",
+      "url": "https://github.com/ayushtripathi-45/SpendWise",
+      "description": "Personal expense tracking PWA with category-wise analytics and interactive dashboards.",
+      "language": "JavaScript",
+      "languageColor": "#F7DF1E",
+      "tags": ["HTML", "CSS", "PWA", "LocalStorage"]
+    },
+    {
+      "name": "Cinemax",
+      "url": "https://github.com/ayushtripathi-45/CINEMAX",
+      "description": "Movie discovery platform for exploring movies and entertainment content.",
+      "language": "JavaScript",
+      "languageColor": "#F7DF1E",
+      "tags": ["React", "Movies", "API Integration", "Responsive UI"]
+    }
+  ],
+  "moreProjectsCard": {
+    "name": "More on GitHub",
+    "url": "https://github.com/ayushtripathi-45?tab=repositories",
+    "description": "Explore all public repositories, experiments, and open-source contributions.",
+    "language": "GitHub",
+    "languageColor": "#E1141A",
+    "tags": ["Repositories", "Open Source"]
+  },
+  "links": [
+    {
+      "label": "GitHub",
+      "handle": "@ayushtripathi-45",
+      "url": "https://github.com/ayushtripathi-45",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "ayush-tripathi45",
+      "url": "https://www.linkedin.com/in/ayush-tripathi45/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "ayushtripathi9821",
+      "url": "mailto:ayushtripathi9821@gmail.com",
+      "icon": "gmail"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
