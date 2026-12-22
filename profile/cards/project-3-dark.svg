@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 206" width="630" height="206" role="img" aria-label="More on GitHub — Explore all public repositories, experiments, and open-source contributions.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 276" width="630" height="276" role="img" aria-label="More on GitHub — Explore all public repositories, experiments, and open-source contributions.">
   <title>More on GitHub — Explore all public repositories, experiments, and open-source contributions.</title>
   <style>
     
@@ -29,23 +29,23 @@
     }
   </style>
   
-    <rect x="1" y="1" width="628" height="204" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
+    <rect x="1" y="1" width="628" height="274" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
     <g class="p-body">
-      <rect x="28" y="28" width="12" height="12" rx="3" fill="#E1141A"/>
-      <text x="50" y="40" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#FBF3EC">More on GitHub</text>
-      <text x="28" y="88" font-family="JetBrains Mono, monospace" font-size="13.5" fill="#A98F8B">Explore all public repositories, experiments, and open-source</text>
-      <text x="28" y="112" font-family="JetBrains Mono, monospace" font-size="13.5" fill="#A98F8B">contributions.</text>
-      <line x1="28" y1="144" x2="602" y2="144" stroke="#2E1A1C" stroke-width="1"/>
-      <circle cx="35" cy="172" r="6" fill="#E1141A"/>
-      <text x="48" y="176.5" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#FBF3EC">GitHub</text>
+      <rect x="28" y="31" width="16" height="16" rx="4" fill="#E1141A"/>
+      <text x="55" y="48" font-family="JetBrains Mono, monospace" font-size="27" font-weight="700" fill="#FBF3EC">More on GitHub</text>
+      <text x="28" y="96" font-family="JetBrains Mono, monospace" font-size="18" fill="#A98F8B">Explore all public repositories, experiments,</text>
+      <text x="28" y="123" font-family="JetBrains Mono, monospace" font-size="18" fill="#A98F8B">and open-source contributions.</text>
+      <line x1="28" y1="174" x2="602" y2="174" stroke="#2E1A1C" stroke-width="1.2"/>
+      <circle cx="37" cy="204" r="7.5" fill="#E1141A"/>
+      <text x="54" y="210" font-family="JetBrains Mono, monospace" font-size="17.5" font-weight="700" fill="#FBF3EC">GitHub</text>
       
-      <rect x="178" y="160" width="112" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
-      <text x="234" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#A98F8B">Repositories</text>
+      <rect x="28" y="228" width="131" height="30" rx="8" fill="#24100F" stroke="#2E1A1C" stroke-width="1.2"/>
+      <text x="93.5" y="248" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="400" fill="#A98F8B">Repositories</text>
     
-      <rect x="298" y="160" width="104" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
-      <text x="350" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#A98F8B">Open Source</text>
+      <rect x="169" y="228" width="122" height="30" rx="8" fill="#24100F" stroke="#2E1A1C" stroke-width="1.2"/>
+      <text x="230" y="248" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="400" fill="#A98F8B">Open Source</text>
     
     </g>
-    <g><rect class="psq psq-0" x="548" y="22" width="10" height="10" rx="2.5" fill="#24100F" opacity="0.6"/><rect class="psq psq-1" x="562" y="22" width="10" height="10" rx="2.5" fill="#5A0D12" opacity="0.9"/><rect class="psq psq-2" x="576" y="22" width="10" height="10" rx="2.5" fill="#24100F" opacity="0.6"/><rect class="psq psq-3" x="590" y="22" width="10" height="10" rx="2.5" fill="#9A1218" opacity="0.9"/><rect class="psq psq-0" x="548" y="36" width="10" height="10" rx="2.5" fill="#24100F" opacity="0.6"/><rect class="psq psq-1" x="562" y="36" width="10" height="10" rx="2.5" fill="#E1141A" opacity="0.9"/><rect class="psq psq-2" x="576" y="36" width="10" height="10" rx="2.5" fill="#E1141A" opacity="0.9"/><rect class="psq psq-3" x="590" y="36" width="10" height="10" rx="2.5" fill="#24100F" opacity="0.6"/></g>
+    <g><rect class="psq psq-0" x="536" y="24" width="12" height="12" rx="3" fill="#24100F" opacity="0.6"/><rect class="psq psq-1" x="553" y="24" width="12" height="12" rx="3" fill="#5A0D12" opacity="0.9"/><rect class="psq psq-2" x="570" y="24" width="12" height="12" rx="3" fill="#24100F" opacity="0.6"/><rect class="psq psq-3" x="587" y="24" width="12" height="12" rx="3" fill="#9A1218" opacity="0.9"/><rect class="psq psq-0" x="536" y="41" width="12" height="12" rx="3" fill="#24100F" opacity="0.6"/><rect class="psq psq-1" x="553" y="41" width="12" height="12" rx="3" fill="#E1141A" opacity="0.9"/><rect class="psq psq-2" x="570" y="41" width="12" height="12" rx="3" fill="#E1141A" opacity="0.9"/><rect class="psq psq-3" x="587" y="41" width="12" height="12" rx="3" fill="#24100F" opacity="0.6"/></g>
   
 </svg>

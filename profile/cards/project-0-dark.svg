@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 206" width="630" height="206" role="img" aria-label="DocuMind — RAG-based AI document assistant for document summarization and question answering.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 276" width="630" height="276" role="img" aria-label="DocuMind — RAG-based AI document assistant for document summarization and question answering.">
   <title>DocuMind — RAG-based AI document assistant for document summarization and question answering.</title>
   <style>
     
@@ -29,29 +29,29 @@
     }
   </style>
   
-    <rect x="1" y="1" width="628" height="204" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
+    <rect x="1" y="1" width="628" height="274" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
     <g class="p-body">
-      <rect x="28" y="28" width="12" height="12" rx="3" fill="#E1141A"/>
-      <text x="50" y="40" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#FBF3EC">DocuMind</text>
-      <text x="28" y="88" font-family="JetBrains Mono, monospace" font-size="13.5" fill="#A98F8B">RAG-based AI document assistant for document summarization and</text>
-      <text x="28" y="112" font-family="JetBrains Mono, monospace" font-size="13.5" fill="#A98F8B">question answering.</text>
-      <line x1="28" y1="144" x2="602" y2="144" stroke="#2E1A1C" stroke-width="1"/>
-      <circle cx="35" cy="172" r="6" fill="#F7DF1E"/>
-      <text x="48" y="176.5" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#FBF3EC">JavaScript</text>
+      <rect x="28" y="31" width="16" height="16" rx="4" fill="#E1141A"/>
+      <text x="55" y="48" font-family="JetBrains Mono, monospace" font-size="27" font-weight="700" fill="#FBF3EC">DocuMind</text>
+      <text x="28" y="96" font-family="JetBrains Mono, monospace" font-size="18" fill="#A98F8B">RAG-based AI document assistant for document</text>
+      <text x="28" y="123" font-family="JetBrains Mono, monospace" font-size="18" fill="#A98F8B">summarization and question answering.</text>
+      <line x1="28" y1="174" x2="602" y2="174" stroke="#2E1A1C" stroke-width="1.2"/>
+      <circle cx="37" cy="204" r="7.5" fill="#F7DF1E"/>
+      <text x="54" y="210" font-family="JetBrains Mono, monospace" font-size="17.5" font-weight="700" fill="#FBF3EC">JavaScript</text>
       
-      <rect x="178" y="160" width="57" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
-      <text x="206.5" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#A98F8B">React</text>
+      <rect x="28" y="228" width="68" height="30" rx="8" fill="#24100F" stroke="#2E1A1C" stroke-width="1.2"/>
+      <text x="62" y="248" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="400" fill="#A98F8B">React</text>
     
-      <rect x="243" y="160" width="96" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
-      <text x="291" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#A98F8B">PostgreSQL</text>
+      <rect x="106" y="228" width="113" height="30" rx="8" fill="#24100F" stroke="#2E1A1C" stroke-width="1.2"/>
+      <text x="162.5" y="248" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="400" fill="#A98F8B">PostgreSQL</text>
     
-      <rect x="347" y="160" width="46" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
-      <text x="370" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#A98F8B">RAG</text>
+      <rect x="229" y="228" width="58" height="30" rx="8" fill="#24100F" stroke="#2E1A1C" stroke-width="1.2"/>
+      <text x="258" y="248" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="400" fill="#A98F8B">RAG</text>
     
-      <rect x="401" y="160" width="49" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
-      <text x="425.5" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#A98F8B">LLMs</text>
+      <rect x="297" y="228" width="58" height="30" rx="8" fill="#24100F" stroke="#2E1A1C" stroke-width="1.2"/>
+      <text x="326" y="248" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="400" fill="#A98F8B">LLMs</text>
     
     </g>
-    <g><rect class="psq psq-0" x="548" y="22" width="10" height="10" rx="2.5" fill="#E1141A" opacity="0.9"/><rect class="psq psq-1" x="562" y="22" width="10" height="10" rx="2.5" fill="#E1141A" opacity="0.9"/><rect class="psq psq-2" x="576" y="22" width="10" height="10" rx="2.5" fill="#9A1218" opacity="0.9"/><rect class="psq psq-3" x="590" y="22" width="10" height="10" rx="2.5" fill="#E1141A" opacity="0.9"/><rect class="psq psq-0" x="548" y="36" width="10" height="10" rx="2.5" fill="#24100F" opacity="0.6"/><rect class="psq psq-1" x="562" y="36" width="10" height="10" rx="2.5" fill="#5A0D12" opacity="0.9"/><rect class="psq psq-2" x="576" y="36" width="10" height="10" rx="2.5" fill="#5A0D12" opacity="0.9"/><rect class="psq psq-3" x="590" y="36" width="10" height="10" rx="2.5" fill="#24100F" opacity="0.6"/></g>
+    <g><rect class="psq psq-0" x="536" y="24" width="12" height="12" rx="3" fill="#E1141A" opacity="0.9"/><rect class="psq psq-1" x="553" y="24" width="12" height="12" rx="3" fill="#E1141A" opacity="0.9"/><rect class="psq psq-2" x="570" y="24" width="12" height="12" rx="3" fill="#9A1218" opacity="0.9"/><rect class="psq psq-3" x="587" y="24" width="12" height="12" rx="3" fill="#E1141A" opacity="0.9"/><rect class="psq psq-0" x="536" y="41" width="12" height="12" rx="3" fill="#24100F" opacity="0.6"/><rect class="psq psq-1" x="553" y="41" width="12" height="12" rx="3" fill="#5A0D12" opacity="0.9"/><rect class="psq psq-2" x="570" y="41" width="12" height="12" rx="3" fill="#5A0D12" opacity="0.9"/><rect class="psq psq-3" x="587" y="41" width="12" height="12" rx="3" fill="#24100F" opacity="0.6"/></g>
   
 </svg>

@@ -495,8 +495,8 @@ function cardFrame(width, height, theme, rx = 18) {
 
 function sampleBadge(x, y, theme) {
   return `<g>
-    <rect x="${x}" y="${y}" width="102" height="22" rx="6" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
-    <text x="${x + 51}" y="${y + 14.5}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="400" fill="${theme.secondary}">Sample data</text>
+    <rect x="${x}" y="${y}" width="144" height="30" rx="8" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.2"/>
+    <text x="${x + 72}" y="${y + 20}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="400" fill="${theme.secondary}">Sample data</text>
   </g>`;
 }
 
@@ -687,13 +687,13 @@ async function renderHeader(mode, theme) {
   });
 }
 
-// ── Card 2: About (git log --graph, 1280x285) ────────────────────────────────
+// ── Card 2: About (git log --graph, 1280x392) ────────────────────────────────
 async function renderAbout(mode, theme) {
   const W = 1280;
   const rows = config.about || [];
-  const rowH = 48;
-  const topPad = 70;
-  const H = topPad + rows.length * rowH + 26;
+  const rowH = 66;
+  const topPad = 94;
+  const H = topPad + rows.length * rowH + 34;
 
   const commits = rows.map((item, idx) => ({
     ...item,
@@ -709,30 +709,30 @@ async function renderAbout(mode, theme) {
   ].join("");
   const fontCss = await buildFontCss(textForFont);
 
-  const lineStartY = topPad + 16;
-  const lineEndY = topPad + (commits.length - 1) * rowH + 16;
+  const lineStartY = topPad + 22;
+  const lineEndY = topPad + (commits.length - 1) * rowH + 22;
   const branchX = 56;
   const totalLineLen = Math.max(10, lineEndY - lineStartY);
 
   let delayCss = "";
   let commitEls = "";
   commits.forEach((c, i) => {
-    const cy = topPad + i * rowH + 16;
+    const cy = topPad + i * rowH + 22;
     const delay = (i * 0.16).toFixed(2);
     delayCss += `.cmt-${i}{animation:cmtIn 12s ease-in-out ${delay}s infinite both;}`;
     const nodeColor = c.isHead ? theme.squares[3] : theme.squares[2];
     const headBadge = c.isHead
-      ? `<text x="${branchX + 106}" y="${cy + 5}" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700" fill="${theme.squares[mode === "dark" ? 4 : 3]}">(HEAD -&gt; main)</text>`
+      ? `<text x="${branchX + 122}" y="${cy + 6}" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700" fill="${theme.squares[mode === "dark" ? 4 : 3]}">(HEAD -&gt; main)</text>`
       : "";
-    const msgX = c.isHead ? branchX + 230 : branchX + 106;
+    const msgX = c.isHead ? branchX + 286 : branchX + 122;
 
     commitEls += `
       <g class="cmt cmt-${i}">
-        <rect x="${branchX - 7}" y="${cy - 7}" width="14" height="14" rx="3" fill="${nodeColor}" stroke="${theme.card}" stroke-width="2"/>
-        <text x="${branchX + 24}" y="${cy + 5}" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="${theme.squares[mode === "dark" ? 4 : 3]}">${esc(c.hash)}</text>
+        <rect x="${branchX - 9}" y="${cy - 9}" width="18" height="18" rx="4" fill="${nodeColor}" stroke="${theme.card}" stroke-width="2.5"/>
+        <text x="${branchX + 28}" y="${cy + 6}" font-family="JetBrains Mono, monospace" font-size="18.5" font-weight="700" fill="${theme.squares[mode === "dark" ? 4 : 3]}">${esc(c.hash)}</text>
         ${headBadge}
-        <text x="${msgX}" y="${cy + 5}" font-family="JetBrains Mono, monospace" font-size="14" font-weight="400" fill="${theme.text}">${esc(c.message)}</text>
-        <text x="${W - 44}" y="${cy + 5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" font-weight="400" fill="${theme.secondary}">${esc(c.date)}</text>
+        <text x="${msgX}" y="${cy + 6}" font-family="JetBrains Mono, monospace" font-size="17.5" font-weight="400" fill="${theme.text}">${esc(c.message)}</text>
+        <text x="${W - 40}" y="${cy + 6}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="16.5" font-weight="400" fill="${theme.secondary}">${esc(c.date)}</text>
       </g>
     `;
   });
@@ -760,14 +760,14 @@ async function renderAbout(mode, theme) {
   const body = `
     ${cardFrame(W, H, theme)}
     <!-- Header strip -->
-    <rect x="28" y="20" width="10" height="10" rx="2" fill="${theme.squares[3]}"/>
-    <rect x="44" y="20" width="10" height="10" rx="2" fill="${theme.squares[2]}"/>
-    <rect x="60" y="20" width="10" height="10" rx="2" fill="${theme.squares[1]}"/>
-    <text x="86" y="30" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="${theme.secondary}">$ git log --graph --oneline --decorate</text>
-    <line x1="28" y1="48" x2="${W - 28}" y2="48" stroke="${theme.border}" stroke-width="1.5"/>
+    <rect x="32" y="25" width="14" height="14" rx="3" fill="${theme.squares[3]}"/>
+    <rect x="52" y="25" width="14" height="14" rx="3" fill="${theme.squares[2]}"/>
+    <rect x="72" y="25" width="14" height="14" rx="3" fill="${theme.squares[1]}"/>
+    <text x="104" y="39" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="${theme.secondary}">$ git log --graph --oneline --decorate</text>
+    <line x1="32" y1="62" x2="${W - 32}" y2="62" stroke="${theme.border}" stroke-width="1.5"/>
 
     <!-- Branch line -->
-    <line class="branch-line" x1="${branchX}" y1="${lineStartY}" x2="${branchX}" y2="${lineEndY}" stroke="${theme.squares[2]}" stroke-width="3" stroke-linecap="round"/>
+    <line class="branch-line" x1="${branchX}" y1="${lineStartY}" x2="${branchX}" y2="${lineEndY}" stroke="${theme.squares[2]}" stroke-width="4" stroke-linecap="round"/>
 
     ${commitEls}
   `;
@@ -781,19 +781,19 @@ async function renderAbout(mode, theme) {
   });
 }
 
-// ── Card 3: Stack (8 square tiles per row, 1280x326) ─────────────────────────
+// ── Card 3: Stack (8 square tiles per row, 1280x396) ─────────────────────────
 async function renderStack(mode, theme) {
   const W = 1280;
   const cols = 8;
   const items = config.stack || [];
   const rows = Math.ceil(items.length / cols);
-  const padX = 36;
-  const topY = 66;
-  const gapX = 16;
+  const padX = 34;
+  const topY = 82;
+  const gapX = 14;
   const gapY = 16;
   const tileW = Math.floor((W - padX * 2 - gapX * (cols - 1)) / cols);
-  const tileH = 104;
-  const H = topY + rows * tileH + (rows - 1) * gapY + 32;
+  const tileH = 132;
+  const H = topY + rows * tileH + (rows - 1) * gapY + 34;
 
   const textForFont = ["Tech Stack", `${items.length} tools`, ...items.map((i) => i.name)].join("");
   const fontCss = await buildFontCss(textForFont);
@@ -809,15 +809,15 @@ async function renderStack(mode, theme) {
     delayCss += `.tile-${idx}{animation:tileFlip 13s ease-in-out ${delay}s infinite both;}`;
 
     const iconColor = mode === "dark" ? theme.text : theme.squares[4];
-    const iconSvg = renderIconSvg(item.icon, x + Math.round((tileW - 34) / 2), y + 20, 34, iconColor);
+    const iconSvg = renderIconSvg(item.icon, x + Math.round((tileW - 46) / 2), y + 22, 46, iconColor);
     const labelColor = theme.text;
 
     tiles += `
       <g class="tile tile-${idx}">
-        <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="12" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.5"/>
-        <rect x="${x + tileW - 14}" y="${y + 8}" width="6" height="6" rx="1.5" fill="${theme.squares[(idx % 3) + 1]}" opacity="0.8"/>
+        <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="14" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.5"/>
+        <rect x="${x + tileW - 16}" y="${y + 10}" width="7" height="7" rx="1.5" fill="${theme.squares[(idx % 3) + 1]}" opacity="0.8"/>
         ${iconSvg}
-        <text x="${x + tileW / 2}" y="${y + 81}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="${labelColor}">${esc(item.name)}</text>
+        <text x="${x + tileW / 2}" y="${y + 104}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16.5" font-weight="700" fill="${labelColor}">${esc(item.name)}</text>
       </g>
     `;
   });
@@ -836,10 +836,10 @@ async function renderStack(mode, theme) {
 
   const body = `
     ${cardFrame(W, H, theme)}
-    <rect x="36" y="24" width="12" height="12" rx="3" fill="${theme.squares[3]}"/>
-    <rect x="52" y="24" width="12" height="12" rx="3" fill="${theme.squares[2]}"/>
-    <text x="76" y="35" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="${theme.text}">Tech Stack</text>
-    <text x="${W - 36}" y="35" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" font-weight="400" fill="${theme.secondary}">${items.length} tools</text>
+    <rect x="34" y="28" width="16" height="16" rx="4" fill="${theme.squares[3]}"/>
+    <rect x="55" y="28" width="16" height="16" rx="4" fill="${theme.squares[2]}"/>
+    <text x="84" y="44" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700" fill="${theme.text}">Tech Stack</text>
+    <text x="${W - 34}" y="44" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="18" font-weight="400" fill="${theme.secondary}">${items.length} tools</text>
     ${tiles}
   `;
 
@@ -852,10 +852,10 @@ async function renderStack(mode, theme) {
   });
 }
 
-// ── Card 4: Stats (half width 630x380, log-scale stacked blocks) ─────────────
+// ── Card 4: Stats (half width 630x440, log-scale stacked blocks) ─────────────
 async function renderStats(mode, theme) {
   const W = 630;
-  const H = 380;
+  const H = 440;
   const s = ghData.stats;
   const items = [
     { label: "Commits", value: s.commits },
@@ -875,13 +875,13 @@ async function renderStats(mode, theme) {
 
   const maxLog = Math.max(1, ...items.map((i) => Math.log10(Math.max(0, i.value) + 1)));
   const maxBlocks = 10;
-  const colW = 78;
-  const gapX = 30;
+  const colW = 92;
+  const gapX = 22;
   const totalW = items.length * colW + (items.length - 1) * gapX;
   const startX = Math.round((W - totalW) / 2);
-  const baseY = 324;
-  const blockH = 17;
-  const blockGap = 5;
+  const baseY = 374;
+  const blockH = 20;
+  const blockGap = 6;
 
   let delayCss = "";
   let colsSvg = "";
@@ -898,18 +898,18 @@ async function renderStats(mode, theme) {
       const cls = `blk-${ci}-${bi}`;
       const delay = (ci * 0.14 + bi * 0.05).toFixed(2);
       delayCss += `.${cls}{animation:dropIn 12s cubic-bezier(0.22,1,0.36,1) ${delay}s infinite both;}`;
-      colsSvg += `<rect class="blk ${cls}" x="${cx + 12}" y="${by}" width="${colW - 24}" height="${blockH}" rx="4" fill="${fill}"/>`;
+      colsSvg += `<rect class="blk ${cls}" x="${cx + 15}" y="${by}" width="${colW - 30}" height="${blockH}" rx="4" fill="${fill}"/>`;
     }
 
     // Empty ghost slot outlines for visual rhythm
     for (let bi = blocks; bi < maxBlocks; bi++) {
       const by = baseY - (bi + 1) * blockH - bi * blockGap;
-      colsSvg += `<rect x="${cx + 12}" y="${by}" width="${colW - 24}" height="${blockH}" rx="4" fill="${theme.squares[0]}" opacity="0.4"/>`;
+      colsSvg += `<rect x="${cx + 15}" y="${by}" width="${colW - 30}" height="${blockH}" rx="4" fill="${theme.squares[0]}" opacity="0.4"/>`;
     }
 
-    const numY = baseY - blocks * (blockH + blockGap) - 10;
-    colsSvg += `<text class="val-${ci}" x="${cx + colW / 2}" y="${numY}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="${theme.text}">${item.value}</text>`;
-    colsSvg += `<text x="${cx + colW / 2}" y="${baseY + 26}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="400" fill="${theme.secondary}">${esc(item.label)}</text>`;
+    const numY = baseY - blocks * (blockH + blockGap) - 12;
+    colsSvg += `<text class="val-${ci}" x="${cx + colW / 2}" y="${numY}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="27" font-weight="700" fill="${theme.text}">${item.value}</text>`;
+    colsSvg += `<text x="${cx + colW / 2}" y="${baseY + 34}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18.5" font-weight="700" fill="${theme.secondary}">${esc(item.label)}</text>`;
     delayCss += `.val-${ci}{animation:numFade 12s ease-in-out ${(ci * 0.14 + blocks * 0.05).toFixed(2)}s infinite both;}`;
   });
 
@@ -932,10 +932,10 @@ async function renderStats(mode, theme) {
 
   const body = `
     ${cardFrame(W, H, theme)}
-    <rect x="28" y="24" width="12" height="12" rx="3" fill="${theme.squares[3]}"/>
-    <text x="48" y="35" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="${theme.text}">GitHub Stats</text>
-    ${ghData.sample ? sampleBadge(W - 128, 19, theme) : `<text x="${W - 28}" y="35" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" fill="${theme.secondary}">log scale</text>`}
-    <line x1="28" y1="${baseY + 1}" x2="${W - 28}" y2="${baseY + 1}" stroke="${theme.border}" stroke-width="1.5"/>
+    <rect x="28" y="28" width="16" height="16" rx="4" fill="${theme.squares[3]}"/>
+    <text x="54" y="44" font-family="JetBrains Mono, monospace" font-size="23" font-weight="700" fill="${theme.text}">GitHub Stats</text>
+    ${ghData.sample ? sampleBadge(W - 172, 22, theme) : `<text x="${W - 28}" y="42" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="16" fill="${theme.secondary}">log scale</text>`}
+    <line x1="28" y1="${baseY + 2}" x2="${W - 28}" y2="${baseY + 2}" stroke="${theme.border}" stroke-width="1.5"/>
     ${colsSvg}
   `;
 
@@ -948,10 +948,10 @@ async function renderStats(mode, theme) {
   });
 }
 
-// ── Card 5: Languages (half width 630x380, 10x10 = 1% per square) ────────────
+// ── Card 5: Languages (half width 630x440, 10x10 = 1% per square) ────────────
 async function renderLanguages(mode, theme) {
   const W = 630;
-  const H = 380;
+  const H = 440;
 
   // Normalize top 5 languages + Other to sum exactly to 100 integer squares
   const rawLangs = (ghData.languages || []).slice(0, 5);
@@ -976,6 +976,7 @@ async function renderLanguages(mode, theme) {
 
   const textForFont = [
     "Languages",
+    "10x10 · 1 square = 1%",
     "1 square = 1%",
     "Sample data",
     ...scaled.flatMap((l) => [l.name, `${l.count}%`]),
@@ -990,9 +991,9 @@ async function renderLanguages(mode, theme) {
     }
   }
 
-  const gx0 = 32;
-  const gy0 = 76;
-  const sq = 22;
+  const gx0 = 28;
+  const gy0 = 92;
+  const sq = 24;
   const gap = 5;
   let gridSvg = "";
   let delayCss = "";
@@ -1004,26 +1005,26 @@ async function renderLanguages(mode, theme) {
     const y = gy0 + r * (sq + gap);
     const fill = squareColors[idx] || theme.squares[0];
     const wave = Math.floor(idx / 5); // 20 waves
-    gridSvg += `<rect class="lsq lsq-${wave}" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="4" fill="${fill}"/>`;
+    gridSvg += `<rect class="lsq lsq-${wave}" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="4.5" fill="${fill}"/>`;
   }
   for (let w = 0; w < 20; w++) {
     delayCss += `.lsq-${w}{animation:sqFill 12s ease-in-out ${(w * 0.08).toFixed(2)}s infinite both;}`;
   }
 
   // Legend on the right
-  const lx = 336;
-  let ly = 96;
+  const lx = 338;
+  let ly = 118;
   let legendSvg = "";
   scaled.forEach((lang, i) => {
     legendSvg += `
       <g class="leg leg-${i}">
-        <rect x="${lx}" y="${ly - 12}" width="14" height="14" rx="3" fill="${lang.color}"/>
-        <text x="${lx + 24}" y="${ly}" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="${theme.text}">${esc(lang.name)}</text>
-        <text x="${W - 36}" y="${ly}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="14" font-weight="400" fill="${theme.secondary}">${lang.count}%</text>
+        <rect x="${lx}" y="${ly - 15}" width="18" height="18" rx="4" fill="${lang.color}"/>
+        <text x="${lx + 28}" y="${ly + 1}" font-family="JetBrains Mono, monospace" font-size="19.5" font-weight="700" fill="${theme.text}">${esc(lang.name)}</text>
+        <text x="${W - 28}" y="${ly + 1}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="19.5" font-weight="700" fill="${theme.secondary}">${lang.count}%</text>
       </g>
     `;
     delayCss += `.leg-${i}{animation:legIn 12s ease-in-out ${(0.12 + i * 0.1).toFixed(2)}s infinite both;}`;
-    ly += 38;
+    ly += 46;
   });
 
   const css = `
@@ -1045,11 +1046,11 @@ async function renderLanguages(mode, theme) {
 
   const body = `
     ${cardFrame(W, H, theme)}
-    <rect x="28" y="24" width="12" height="12" rx="3" fill="${theme.squares[2]}"/>
-    <text x="48" y="35" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="${theme.text}">Languages</text>
-    ${ghData.sample ? sampleBadge(W - 128, 19, theme) : `<text x="${W - 28}" y="35" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" fill="${theme.secondary}">1 square = 1%</text>`}
+    <rect x="28" y="28" width="16" height="16" rx="4" fill="${theme.squares[2]}"/>
+    <text x="54" y="44" font-family="JetBrains Mono, monospace" font-size="23" font-weight="700" fill="${theme.text}">Languages</text>
+    ${ghData.sample ? sampleBadge(W - 172, 22, theme) : `<text x="${W - 28}" y="42" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="16" fill="${theme.secondary}">1 square = 1%</text>`}
     <g>${gridSvg}</g>
-    <text x="${gx0}" y="${gy0 + 10 * (sq + gap) + 18}" font-family="JetBrains Mono, monospace" font-size="11.5" fill="${theme.secondary}">10x10 grid · 1 square = 1%</text>
+    <text x="${gx0}" y="${gy0 + 10 * (sq + gap) + 26}" font-family="JetBrains Mono, monospace" font-size="15.5" fill="${theme.secondary}">10x10 · 1 square = 1%</text>
     <g>${legendSvg}</g>
   `;
 
@@ -1062,10 +1063,10 @@ async function renderLanguages(mode, theme) {
   });
 }
 
-// ── Card 6: Streak (full width 1280x310) ─────────────────────────────────────
+// ── Card 6: Streak (full width 1280x368) ─────────────────────────────────────
 async function renderStreak(mode, theme) {
   const W = 1280;
-  const H = 310;
+  const H = 368;
   const weeks = ghData.calendar?.weeks || [];
   const longest = ghData.streaks?.longest || { count: 0, start: null, end: null };
   const current = ghData.streaks?.current || { count: 0, start: null, end: null };
@@ -1089,11 +1090,11 @@ async function renderStreak(mode, theme) {
   const fontCss = await buildFontCss(textForFont);
 
   // Full year graph (up to 53 cols x 7 rows)
-  const sq = 13;
-  const gap = 3.2;
+  const sq = 12;
+  const gap = 2.8;
   const step = sq + gap;
-  const gx0 = 36;
-  const gy0 = 104;
+  const gx0 = 32;
+  const gy0 = 132;
 
   // Map max count for level bucketing
   const allCounts = weeks.flatMap((w) => w.contributionDays.map((d) => d.contributionCount));
@@ -1120,7 +1121,7 @@ async function renderStreak(mode, theme) {
     if (firstDay?.date) {
       const m = new Date(firstDay.date + "T00:00:00Z").getUTCMonth();
       if (m !== lastMonth && wi < 51) {
-        monthLabels += `<text x="${(gx0 + wi * step).toFixed(1)}" y="${gy0 - 12}" font-family="JetBrains Mono, monospace" font-size="11" fill="${theme.secondary}">${months[m]}</text>`;
+        monthLabels += `<text x="${(gx0 + wi * step).toFixed(1)}" y="${gy0 - 16}" font-family="JetBrains Mono, monospace" font-size="15.5" fill="${theme.secondary}">${months[m]}</text>`;
         lastMonth = m;
       }
     }
@@ -1137,7 +1138,7 @@ async function renderStreak(mode, theme) {
         d.contributionCount > 0;
 
       const wave = Math.floor(wi / 6);
-      graphSvg += `<rect class="cal cal-${wave}" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="3" fill="${fill}"/>`;
+      graphSvg += `<rect class="cal cal-${wave}" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.5" fill="${fill}"/>`;
 
       if (inLongest) {
         const sd = streakDayIdx;
@@ -1145,7 +1146,7 @@ async function renderStreak(mode, theme) {
         const hlColor = mode === "dark" ? "#FF5A5E" : "#9A0B10";
         const delay = (2.1 + sd * 0.08).toFixed(2);
         delayCss += `.stk-${sd}{animation:streakPulse 13s ease-in-out ${delay}s infinite both;}`;
-        graphSvg += `<rect class="stk stk-${sd}" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="3" fill="${hlColor}" stroke="${theme.card}" stroke-width="1"/>`;
+        graphSvg += `<rect class="stk stk-${sd}" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.5" fill="${hlColor}" stroke="${theme.card}" stroke-width="1"/>`;
       }
     });
   });
@@ -1154,34 +1155,34 @@ async function renderStreak(mode, theme) {
     delayCss += `.cal-${w}{animation:calPop 13s ease-in-out ${(w * 0.1).toFixed(2)}s infinite both;}`;
   }
 
-  // Right-side summary stats
-  const rx0 = 928;
+  // Right-side summary stats (wider column for big readable type)
+  const rx0 = 860;
   const statsBlock = `
-    <line x1="${rx0 - 24}" y1="68" x2="${rx0 - 24}" y2="${H - 42}" stroke="${theme.border}" stroke-width="1.5"/>
+    <line x1="${rx0 - 26}" y1="78" x2="${rx0 - 26}" y2="${H - 38}" stroke="${theme.border}" stroke-width="1.5"/>
 
-    <text x="${rx0}" y="94" font-family="JetBrains Mono, monospace" font-size="12" fill="${theme.secondary}">Total Contributions</text>
-    <text x="${rx0}" y="128" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700" fill="${theme.text}">${totalContribs.toLocaleString("en-US")}</text>
+    <text x="${rx0}" y="106" font-family="JetBrains Mono, monospace" font-size="16.5" fill="${theme.secondary}">Total Contributions</text>
+    <text x="${rx0}" y="150" font-family="JetBrains Mono, monospace" font-size="40" font-weight="700" fill="${theme.text}">${totalContribs.toLocaleString("en-US")}</text>
 
-    <line x1="${rx0}" y1="146" x2="${W - 36}" y2="146" stroke="${theme.border}" stroke-width="1"/>
+    <line x1="${rx0}" y1="170" x2="${W - 34}" y2="170" stroke="${theme.border}" stroke-width="1"/>
 
-    <text x="${rx0}" y="172" font-family="JetBrains Mono, monospace" font-size="12" fill="${theme.secondary}">Current Streak</text>
-    <text x="${rx0}" y="202" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="${theme.squares[mode === "dark" ? 4 : 3]}">${current.count} ${current.count === 1 ? "day" : "days"}</text>
-    <text x="${W - 36}" y="200" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" fill="${theme.secondary}">${esc(formatDateRange(current.start, current.end))}</text>
+    <text x="${rx0}" y="202" font-family="JetBrains Mono, monospace" font-size="16.5" fill="${theme.secondary}">Current Streak</text>
+    <text x="${rx0}" y="238" font-family="JetBrains Mono, monospace" font-size="31" font-weight="700" fill="${theme.squares[mode === "dark" ? 4 : 3]}">${current.count} ${current.count === 1 ? "day" : "days"}</text>
+    <text x="${W - 34}" y="236" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="15.5" fill="${theme.secondary}">${esc(formatDateRange(current.start, current.end))}</text>
 
-    <line x1="${rx0}" y1="218" x2="${W - 36}" y2="218" stroke="${theme.border}" stroke-width="1"/>
+    <line x1="${rx0}" y1="258" x2="${W - 34}" y2="258" stroke="${theme.border}" stroke-width="1"/>
 
-    <text x="${rx0}" y="244" font-family="JetBrains Mono, monospace" font-size="12" fill="${theme.secondary}">Longest Streak</text>
-    <text x="${rx0}" y="274" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="${theme.squares[mode === "dark" ? 4 : 4]}">${longest.count} ${longest.count === 1 ? "day" : "days"}</text>
-    <text x="${W - 36}" y="272" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" fill="${theme.secondary}">${esc(formatDateRange(longest.start, longest.end))}</text>
+    <text x="${rx0}" y="290" font-family="JetBrains Mono, monospace" font-size="16.5" fill="${theme.secondary}">Longest Streak</text>
+    <text x="${rx0}" y="326" font-family="JetBrains Mono, monospace" font-size="31" font-weight="700" fill="${theme.squares[4]}">${longest.count} ${longest.count === 1 ? "day" : "days"}</text>
+    <text x="${W - 34}" y="324" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="15.5" fill="${theme.secondary}">${esc(formatDateRange(longest.start, longest.end))}</text>
   `;
 
   // Legend below graph
-  const legY = gy0 + 7 * step + 22;
-  let legend = `<text x="${gx0}" y="${legY + 10}" font-family="JetBrains Mono, monospace" font-size="11" fill="${theme.secondary}">Less</text>`;
+  const legY = gy0 + 7 * step + 30;
+  let legend = `<text x="${gx0}" y="${legY + 13}" font-family="JetBrains Mono, monospace" font-size="15.5" fill="${theme.secondary}">Less</text>`;
   theme.squares.forEach((col, i) => {
-    legend += `<rect x="${gx0 + 36 + i * 16}" y="${legY}" width="12" height="12" rx="2.5" fill="${col}"/>`;
+    legend += `<rect x="${gx0 + 50 + i * 20}" y="${legY}" width="15" height="15" rx="3" fill="${col}"/>`;
   });
-  legend += `<text x="${gx0 + 36 + 5 * 16 + 4}" y="${legY + 10}" font-family="JetBrains Mono, monospace" font-size="11" fill="${theme.secondary}">More</text>`;
+  legend += `<text x="${gx0 + 50 + 5 * 20 + 6}" y="${legY + 13}" font-family="JetBrains Mono, monospace" font-size="15.5" fill="${theme.secondary}">More</text>`;
 
   const css = `
     ${fontCss}
@@ -1202,10 +1203,10 @@ async function renderStreak(mode, theme) {
 
   const body = `
     ${cardFrame(W, H, theme)}
-    <rect x="36" y="26" width="12" height="12" rx="3" fill="${theme.squares[3]}"/>
-    <rect x="52" y="26" width="12" height="12" rx="3" fill="${theme.squares[4]}"/>
-    <text x="76" y="37" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="${theme.text}">Contribution Streak</text>
-    ${ghData.sample ? sampleBadge(W - 134, 21, theme) : ""}
+    <rect x="32" y="28" width="16" height="16" rx="4" fill="${theme.squares[3]}"/>
+    <rect x="53" y="28" width="16" height="16" rx="4" fill="${theme.squares[4]}"/>
+    <text x="82" y="44" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700" fill="${theme.text}">Contribution Streak</text>
+    ${ghData.sample ? sampleBadge(W - 178, 22, theme) : ""}
     <g>${monthLabels}</g>
     <g>${graphSvg}</g>
     <g>${legend}</g>
@@ -1221,10 +1222,10 @@ async function renderStreak(mode, theme) {
   });
 }
 
-// ── Card 7a: Projects Heading (1280x76) ──────────────────────────────────────
+// ── Card 7a: Projects Heading (1280x92) ──────────────────────────────────────
 async function renderProjectsHeading(mode, theme) {
   const W = 1280;
-  const H = 76;
+  const H = 92;
   const count = (config.projects || []).length;
   const textForFont = `Projects${count} featured repositories`;
   const fontCss = await buildFontCss(textForFont);
@@ -1245,12 +1246,12 @@ async function renderProjectsHeading(mode, theme) {
 
   const body = `
     ${cardFrame(W, H, theme, 16)}
-    <rect class="hd-sq hs-0" x="30" y="29" width="14" height="14" rx="3" fill="${theme.squares[1]}"/>
-    <rect class="hd-sq hs-1" x="48" y="29" width="14" height="14" rx="3" fill="${theme.squares[2]}"/>
-    <rect class="hd-sq hs-2" x="66" y="29" width="14" height="14" rx="3" fill="${theme.squares[3]}"/>
-    <rect class="hd-sq hs-3" x="84" y="29" width="14" height="14" rx="3" fill="${theme.squares[4]}"/>
-    <text x="114" y="42" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="${theme.text}">Projects</text>
-    <text x="${W - 30}" y="41" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="${theme.secondary}">${count} featured repositories</text>
+    <rect class="hd-sq hs-0" x="32" y="37" width="18" height="18" rx="4" fill="${theme.squares[1]}"/>
+    <rect class="hd-sq hs-1" x="55" y="37" width="18" height="18" rx="4" fill="${theme.squares[2]}"/>
+    <rect class="hd-sq hs-2" x="78" y="37" width="18" height="18" rx="4" fill="${theme.squares[3]}"/>
+    <rect class="hd-sq hs-3" x="101" y="37" width="18" height="18" rx="4" fill="${theme.squares[4]}"/>
+    <text x="136" y="55" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="${theme.text}">Projects</text>
+    <text x="${W - 32}" y="53" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="18" fill="${theme.secondary}">${count} featured repositories</text>
   `;
 
   return svgWrap({
@@ -1262,11 +1263,11 @@ async function renderProjectsHeading(mode, theme) {
   });
 }
 
-// ── Card 7b: Project Card (half width 630x206) ───────────────────────────────
+// ── Card 7b: Project Card (half width 630x276) ───────────────────────────────
 async function renderProjectCard(project, idx, mode, theme) {
   const W = 630;
-  const H = 206;
-  const descLines = wrapText(project.description, 62, 2);
+  const H = 276;
+  const descLines = wrapText(project.description, 46, 3);
   const tags = project.tags || [];
   const textForFont = [project.name, project.language, "↗", ...descLines, ...tags].join("");
   const fontCss = await buildFontCss(textForFont);
@@ -1277,22 +1278,22 @@ async function renderProjectCard(project, idx, mode, theme) {
   for (let r = 0; r < 2; r++) {
     for (let c = 0; c < 4; c++) {
       const lvl = Math.floor(rng() * 4);
-      const sx = W - 82 + c * 14;
-      const sy = 22 + r * 14;
-      cornerSquares += `<rect class="psq psq-${c}" x="${sx}" y="${sy}" width="10" height="10" rx="2.5" fill="${theme.squares[lvl]}" opacity="${lvl === 0 ? "0.6" : "0.9"}"/>`;
+      const sx = W - 94 + c * 17;
+      const sy = 24 + r * 17;
+      cornerSquares += `<rect class="psq psq-${c}" x="${sx}" y="${sy}" width="12" height="12" rx="3" fill="${theme.squares[lvl]}" opacity="${lvl === 0 ? "0.6" : "0.9"}"/>`;
     }
   }
 
   let tagsSvg = "";
-  let tx = 178;
+  let tx = 28;
   tags.forEach((tag) => {
-    const tw = Math.max(46, Math.round(tag.length * 7.8 + 18));
-    if (tx + tw > W - 24) return;
+    const tw = Math.max(58, Math.round(tag.length * 9.1 + 22));
+    if (tx + tw > W - 26) return;
     tagsSvg += `
-      <rect x="${tx}" y="${H - 46}" width="${tw}" height="24" rx="6" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
-      <text x="${tx + tw / 2}" y="${H - 30}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="${theme.secondary}">${esc(tag)}</text>
+      <rect x="${tx}" y="${H - 48}" width="${tw}" height="30" rx="8" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.2"/>
+      <text x="${tx + tw / 2}" y="${H - 28}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="400" fill="${theme.secondary}">${esc(tag)}</text>
     `;
-    tx += tw + 8;
+    tx += tw + 10;
   });
 
   const css = `
@@ -1315,16 +1316,22 @@ async function renderProjectCard(project, idx, mode, theme) {
     .p-body { animation: slideIn 12s ease-in-out ${(idx * 0.1).toFixed(2)}s infinite both; }
   `;
 
+  const descEls = descLines
+    .map(
+      (line, li) =>
+        `<text x="28" y="${96 + li * 27}" font-family="JetBrains Mono, monospace" font-size="18" fill="${theme.secondary}">${esc(line)}</text>`
+    )
+    .join("\n      ");
+
   const body = `
     ${cardFrame(W, H, theme, 16)}
     <g class="p-body">
-      <rect x="28" y="28" width="12" height="12" rx="3" fill="${theme.squares[3]}"/>
-      <text x="50" y="40" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="${theme.text}">${esc(project.name)}</text>
-      <text x="28" y="88" font-family="JetBrains Mono, monospace" font-size="13.5" fill="${theme.secondary}">${esc(descLines[0] || "")}</text>
-      ${descLines[1] ? `<text x="28" y="112" font-family="JetBrains Mono, monospace" font-size="13.5" fill="${theme.secondary}">${esc(descLines[1])}</text>` : ""}
-      <line x1="28" y1="${H - 62}" x2="${W - 28}" y2="${H - 62}" stroke="${theme.border}" stroke-width="1"/>
-      <circle cx="35" cy="${H - 34}" r="6" fill="${project.languageColor || theme.squares[3]}"/>
-      <text x="48" y="${H - 29.5}" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="${theme.text}">${esc(project.language)}</text>
+      <rect x="28" y="31" width="16" height="16" rx="4" fill="${theme.squares[3]}"/>
+      <text x="55" y="48" font-family="JetBrains Mono, monospace" font-size="27" font-weight="700" fill="${theme.text}">${esc(project.name)}</text>
+      ${descEls}
+      <line x1="28" y1="${H - 102}" x2="${W - 28}" y2="${H - 102}" stroke="${theme.border}" stroke-width="1.2"/>
+      <circle cx="37" cy="${H - 72}" r="7.5" fill="${project.languageColor || theme.squares[3]}"/>
+      <text x="54" y="${H - 66}" font-family="JetBrains Mono, monospace" font-size="17.5" font-weight="700" fill="${theme.text}">${esc(project.language)}</text>
       ${tagsSvg}
     </g>
     <g>${cornerSquares}</g>
@@ -1339,10 +1346,10 @@ async function renderProjectCard(project, idx, mode, theme) {
   });
 }
 
-// ── Card 8: Link Button (296x96) ─────────────────────────────────────────────
+// ── Card 8: Link Button (296x112) ────────────────────────────────────────────
 async function renderLinkCard(link, idx, mode, theme) {
   const W = 296;
-  const H = 96;
+  const H = 112;
   const textForFont = `${link.label}${link.handle || ""}`;
   const fontCss = await buildFontCss(textForFont);
   const iconColor = mode === "dark" ? theme.text : theme.squares[4];
@@ -1360,13 +1367,13 @@ async function renderLinkCard(link, idx, mode, theme) {
   `;
 
   const body = `
-    ${cardFrame(W, H, theme, 14)}
-    <rect x="18" y="21" width="54" height="54" rx="12" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
-    ${renderIconSvg(link.icon, 30, 33, 30, iconColor)}
-    <text x="86" y="44" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="${theme.text}">${esc(link.label)}</text>
-    <text x="86" y="65" font-family="JetBrains Mono, monospace" font-size="12" fill="${theme.secondary}">${esc(link.handle || "")}</text>
-    <rect class="lk-sq lk-sq-0" x="${W - 30}" y="18" width="8" height="8" rx="2" fill="${theme.squares[2]}"/>
-    <rect class="lk-sq lk-sq-1" x="${W - 20}" y="18" width="8" height="8" rx="2" fill="${theme.squares[3]}"/>
+    ${cardFrame(W, H, theme, 16)}
+    <rect x="14" y="30" width="52" height="52" rx="12" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.2"/>
+    ${renderIconSvg(link.icon, 25, 41, 30, iconColor)}
+    <text x="76" y="51" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700" fill="${theme.text}">${esc(link.label)}</text>
+    <text x="76" y="77" font-family="JetBrains Mono, monospace" font-size="16" fill="${theme.secondary}">${esc(link.handle || "")}</text>
+    <rect class="lk-sq lk-sq-0" x="${W - 34}" y="18" width="9" height="9" rx="2" fill="${theme.squares[2]}"/>
+    <rect class="lk-sq lk-sq-1" x="${W - 22}" y="18" width="9" height="9" rx="2" fill="${theme.squares[3]}"/>
   `;
 
   return svgWrap({
@@ -1378,27 +1385,27 @@ async function renderLinkCard(link, idx, mode, theme) {
   });
 }
 
-// ── Card 9: Footer (1280x110) ────────────────────────────────────────────────
+// ── Card 9: Footer (1280x128) ────────────────────────────────────────────────
 async function renderFooter(mode, theme) {
   const W = 1280;
-  const H = 110;
+  const H = 128;
   const textForFont = "$ git push origin main Everything up-to-date";
   const fontCss = await buildFontCss(textForFont);
 
-  const barCount = 24;
-  const barSq = 16;
-  const barGap = 6;
-  const barX0 = 330;
-  const barY = 47;
+  const barCount = 20;
+  const barSq = 20;
+  const barGap = 7;
+  const barX0 = 382;
+  const barY = 54;
 
   let barSvg = "";
   let delayCss = "";
   for (let i = 0; i < barCount; i++) {
     const x = barX0 + i * (barSq + barGap);
-    const shadeIdx = i < 6 ? 1 : i < 14 ? 2 : i < 21 ? 3 : 4;
+    const shadeIdx = i < 5 ? 1 : i < 12 ? 2 : i < 17 ? 3 : 4;
     const fill = theme.squares[shadeIdx];
-    barSvg += `<rect x="${x}" y="${barY}" width="${barSq}" height="${barSq}" rx="3.5" fill="${theme.squares[0]}"/>`;
-    barSvg += `<rect class="fb fb-${i}" x="${x}" y="${barY}" width="${barSq}" height="${barSq}" rx="3.5" fill="${fill}"/>`;
+    barSvg += `<rect x="${x}" y="${barY}" width="${barSq}" height="${barSq}" rx="4" fill="${theme.squares[0]}"/>`;
+    barSvg += `<rect class="fb fb-${i}" x="${x}" y="${barY}" width="${barSq}" height="${barSq}" rx="4" fill="${fill}"/>`;
     delayCss += `.fb-${i}{animation:barFill 11s ease-in-out ${(i * 0.06).toFixed(2)}s infinite both;}`;
   }
 
@@ -1421,11 +1428,11 @@ async function renderFooter(mode, theme) {
 
   const body = `
     ${cardFrame(W, H, theme, 16)}
-    <text x="36" y="61" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="${theme.squares[mode === "dark" ? 4 : 3]}">$</text>
-    <text x="58" y="61" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="${theme.text}">git push origin main</text>
+    <text x="36" y="71" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700" fill="${theme.squares[mode === "dark" ? 4 : 3]}">$</text>
+    <text x="64" y="71" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700" fill="${theme.text}">git push origin main</text>
     <g>${barSvg}</g>
     <g class="done-msg">
-      <text x="${W - 36}" y="61" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="${theme.secondary}">Everything up-to-date</text>
+      <text x="${W - 36}" y="71" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="${theme.secondary}">Everything up-to-date</text>
     </g>
   `;
 
