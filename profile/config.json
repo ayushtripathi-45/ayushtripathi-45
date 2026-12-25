@@ -4,11 +4,7 @@
   "role": "Full Stack Developer | Exploring RAG, LLMs & AI/ML",
   "location": "Auraiya, UP",
   "avatar": "profile/avatar.jpeg",
-  "avatarCrop": {
-    "x": 0.27,
-    "y": 0.085,
-    "size": 0.56
-  },
+  
   "about": [
     {
       "message": "Building DocuMind — Developing a RAG-based AI document assistant.",

@@ -278,84 +278,6 @@ function getNamePixels(text) {
   return cols;
 }
 
-// ── Avatar 40x40 Processor (sharp) ───────────────────────────────────────────
-async function processAvatarGrid(avatarRelPath, cropCfg = {}) {
-  const gridSize = 40;
-  const fullPath = resolve(rootDir, avatarRelPath);
-  if (!existsSync(fullPath)) {
-    return null;
-  }
-
-  const meta = await sharp(fullPath).metadata();
-  const w = meta.width || 1000;
-  const h = meta.height || 1000;
-  const sizeRatio = cropCfg.size ?? 0.54;
-  const cropSide = Math.round(Math.min(w, h) * sizeRatio);
-  const left = Math.max(0, Math.min(w - cropSide, Math.round((cropCfg.x ?? 0.25) * w)));
-  const top = Math.max(0, Math.min(h - cropSide, Math.round((cropCfg.y ?? 0.04) * h)));
-
-  const { data } = await sharp(fullPath)
-    .extract({ left, top, width: cropSide, height: cropSide })
-    .resize(gridSize, gridSize, { fit: "cover" })
-    .modulate({ brightness: 1.04 })
-    .linear(1.18, -18)
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-
-  const channels = data.length / (gridSize * gridSize);
-  const pixels = [];
-  const fgLumValues = [];
-
-  for (let y = 0; y < gridSize; y++) {
-    for (let x = 0; x < gridSize; x++) {
-      const idx = (y * gridSize + x) * channels;
-      const r = data[idx];
-      const g = data[idx + 1];
-      const b = data[idx + 2];
-
-      // Normalized coords centered on face/shoulders
-      const nx = (x - (gridSize - 1) / 2) / (gridSize / 2); // -1..1
-      const ny = (y - gridSize * 0.44) / (gridSize / 2); // shifted up slightly for head + collar
-
-      // Green foliage detection
-      const isGreenBg = g > r + 8 && g > b + 4;
-      // Hazy bright sky / cool neutral background outside core face
-      const isCoolBrightBg = r > 155 && g > 160 && b > 155 && b >= r - 6;
-      const distHead = (nx * nx) / (0.64 * 0.64) + (ny * ny) / (0.86 * 0.86);
-      const isShoulderZone = y >= 29 && Math.abs(nx) <= 0.88;
-      const isOutsidePortrait = distHead > 1.08 && !isShoulderZone;
-      // Keep strong hair/skin/shirt pixels even if slightly near boundary
-      const isVeryDark = r < 70 && g < 70 && b < 70;
-      const isWarmRed = r > g + 20 && r > b + 20;
-
-      const isBg =
-        (isGreenBg && !isVeryDark && distHead > 0.42) ||
-        (isCoolBrightBg && distHead > 0.42 && !isWarmRed) ||
-        (isOutsidePortrait && !isWarmRed && (isGreenBg || isCoolBrightBg || distHead > 1.45));
-
-      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-      pixels.push({ x, y, r, g, b, lum, isBg });
-      if (!isBg) fgLumValues.push(lum);
-    }
-  }
-
-  // Percentile contrast stretch for crisp 7-shade face readability
-  fgLumValues.sort((a, b) => a - b);
-  const pLow = fgLumValues[Math.floor(fgLumValues.length * 0.04)] ?? 20;
-  const pHigh = fgLumValues[Math.floor(fgLumValues.length * 0.96)] ?? 230;
-  const range = Math.max(40, pHigh - pLow);
-
-  return pixels.map((p) => {
-    if (p.isBg) {
-      return { x: p.x, y: p.y, level: -1 };
-    }
-    const norm = Math.max(0, Math.min(1, (p.lum - pLow) / range));
-    // level 0 = darkest feature (hair/eyes/beard), level 6 = brightest highlight (skin/collar)
-    const level = Math.max(0, Math.min(6, Math.round(norm * 6)));
-    return { x: p.x, y: p.y, level };
-  });
-}
-
 // ── GitHub Data Loader (Real or Honest Sample Data) ──────────────────────────
 function buildSampleData() {
   const rng = mulberry32(452026);
@@ -513,8 +435,6 @@ function formatDateRange(start, end) {
 }
 
 // ── Card 1: Header (1280x420) ────────────────────────────────────────────────
-const avatarGrid = await processAvatarGrid(config.avatar, config.avatarCrop);
-
 async function renderHeader(mode, theme) {
   const W = 1280;
   const H = 420;
@@ -526,43 +446,22 @@ async function renderHeader(mode, theme) {
   const textForFont = `${config.name}${config.role}${config.location}@${config.username}·`;
   const fontCss = await buildFontCss(textForFont);
 
-  // Left: 40x40 rounded square face portrait
-  const cell = 7;
-  const gap = 1.6;
-  const step = cell + gap;
-  const gridPx = 40 * cell + 39 * gap; // ~342px
-  const avX = 48;
-  const avY = Math.round((H - gridPx) / 2);
-
-  let avatarRects = "";
-  const facePixels = avatarGrid || [];
-  for (const p of facePixels) {
-    const px = (avX + p.x * step).toFixed(1);
-    const py = (avY + p.y * step).toFixed(1);
-    if (p.level < 0) {
-      avatarRects += `<rect x="${px}" y="${py}" width="${cell}" height="${cell}" rx="2" fill="${theme.squares[0]}" opacity="0.55"/>`;
-    } else {
-      const fill = palette[p.level];
-      // 8 staggered wave groups so CSS stays compact & fast
-      const wave = Math.floor((p.x + p.y) / 10);
-      avatarRects += `<rect class="av av-${wave}" x="${px}" y="${py}" width="${cell}" height="${cell}" rx="2" fill="${fill}"/>`;
-    }
-  }
-
-  // Right: Name in 5x7 pixel font on a grid of squares
+  // Name pixels (avatar fully removed, centered in header)
   const nameCols = getNamePixels(config.name); // e.g. 29 cols for "AYUSH"
   const padX = 4;
   const padY = 2;
   const totalCols = nameCols.length + padX * 2;
   const totalRows = 7 + padY * 2; // 11 rows
-  const rightAreaX = 442;
-  const rightAreaW = W - rightAreaX - 48; // 790px
+  const rightAreaX = 48; // left area for avatar removed, name starts near left edge
+  const rightAreaW = W - rightAreaX - 48; // remaining width for name grid
   const maxStep = Math.floor(Math.min(rightAreaW / totalCols, 215 / totalRows));
   const sqSize = Math.max(10, maxStep - 3);
   const sqStep = sqSize + 3;
   const nameGridW = totalCols * sqStep - 3;
   const nameGridH = totalRows * sqStep - 3;
-  const nx0 = rightAreaX + Math.round((rightAreaW - nameGridW) / 2);
+  // Center name grid in the 1280px wide card
+  // nameGridW is the name pixel grid width, center it: (1280 - nameGridW) / 2
+  const nx0 = Math.round((1280 - nameGridW) / 2);
   const ny0 = 62;
 
   const rng = mulberry32(99123);
@@ -606,25 +505,15 @@ async function renderHeader(mode, theme) {
     <stop offset="100%" stop-color="${theme.card}" stop-opacity="0"/>
   </linearGradient>`;
 
-  // Generate staggered CSS delays for avatar waves & name columns
+  // Generate staggered CSS delays for name columns
   let delayCss = "";
-  for (let w = 0; w <= 8; w++) {
-    delayCss += `.av-${w}{animation:avPop 12s ease-in-out ${(w * 0.08).toFixed(2)}s infinite both;}`;
-  }
   for (let k = 0; k < 12; k++) {
     delayCss += `.px-${k}{animation:nameLit 12s ease-in-out ${(k * 0.07).toFixed(2)}s infinite both;}`;
   }
 
   const css = `
     ${fontCss}
-    .av { transform-box: fill-box; transform-origin: center; }
     .px-lit { transform-box: fill-box; transform-origin: center; }
-    @keyframes avPop {
-      0% { opacity: 0; transform: scale(0.35); }
-      10% { opacity: 1; transform: scale(1.06); }
-      14%, 86% { opacity: 1; transform: scale(1); }
-      94%, 100% { opacity: 0; transform: scale(0.35); }
-    }
     @keyframes nameLit {
       0%, 8% { opacity: 0; transform: scale(0.4); }
       16%, 84% { opacity: 1; transform: scale(1); }
@@ -651,10 +540,6 @@ async function renderHeader(mode, theme) {
   const body = `
     <defs>${sweepClip}${sweepGrad}</defs>
     ${cardFrame(W, H, theme)}
-    <!-- Subtle inner portrait frame -->
-    <rect x="${avX - 10}" y="${avY - 10}" width="${gridPx + 20}" height="${gridPx + 20}" rx="12" fill="none" stroke="${theme.border}" stroke-width="1.5"/>
-    <g>${avatarRects}</g>
-
     <!-- Name pixel grid + soft sweep -->
     <g>${nameRects}</g>
     <g clip-path="url(#${sweepId})">
